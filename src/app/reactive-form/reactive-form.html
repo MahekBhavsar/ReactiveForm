@@ -1,0 +1,68 @@
+<div class="container mt-5 d-flex justify-content-center">
+    <div class="card p-4 shadow" style="max-width: 500px; width: 100%;">
+        <h2 class="mb-4 text-center">Employee Form</h2>
+
+        <form [formGroup]="form" (ngSubmit)="onSubmit()">
+            <!-- Name -->
+            <div class="mb-3">
+                <label class="form-label">Name</label>
+                <input type="text" class="form-control" placeholder="Enter name" formControlName="name">
+                @if (form.get('name')?.invalid && form.get('name')?.touched) {
+                <div class="text-danger mt-1">Name is required</div>
+                }
+            </div>
+
+            <!-- Email -->
+            <div class="mb-3">
+                <label class="form-label">Email</label>
+                <input type="email" class="form-control" placeholder="Enter email" formControlName="email">
+                @if (form.get('email')?.invalid && form.get('email')?.touched) {
+                <div class="text-danger mt-1">Please enter a valid email (must end with @tag97)</div>
+                }
+            </div>
+
+            <!-- Phone -->
+            <div class="mb-3">
+                <label class="form-label">Phone</label>
+                <input type="number" class="form-control" placeholder="Enter phone number" formControlName="phone">
+                @if (form.get('phone')?.invalid && form.get('phone')?.touched) {
+                <div class="text-danger mt-1">Phone must be 10 digits starting with 6–9</div>
+                }
+            </div>
+
+            <!-- Gender -->
+            <div class="mb-3">
+                <label class="form-label d-block">Gender</label>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" formControlName="gender" value="Male" id="male">
+                    <label class="form-check-label" for="male">Male</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" formControlName="gender" value="Female" id="female">
+                    <label class="form-check-label" for="female">Female</label>
+                </div>
+                <div class="form-check form-check-inline">
+                    <input class="form-check-input" type="radio" formControlName="gender" value="Other" id="other">
+                    <label class="form-check-label" for="other">Other</label>
+                </div>
+                @if (form.get('gender')?.invalid && form.get('gender')?.touched) {
+                <div class="text-danger mt-1">Please select a gender</div>
+                }
+            </div>
+
+            <!-- Salary -->
+            <div class="mb-3">
+                <label class="form-label">Salary</label>
+                <input type="number" class="form-control" placeholder="Enter salary" formControlName="salary">
+                @if (form.get('salary')?.invalid && form.get('salary')?.touched) {
+                <div class="text-danger mt-1">Salary is required</div>
+                }
+            </div>
+
+            <!-- Submit -->
+            <button type="submit" class="btn btn-primary w-100" [disabled]="form.invalid">
+                Submit
+            </button>
+        </form>
+    </div>
+</div>
